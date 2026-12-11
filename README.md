@@ -11,7 +11,7 @@ Base de conhecimento dos laboratórios de Banco de Dados II do curso de Análise
 - [Escalabilidade](wiki/escalabilidade.md): diagnóstico e estratégias para o crescimento da carga.
 - [Cache-aside](wiki/cache-aside.md): consultas de progresso com Redis e Spring.
 - [Object Store](wiki/object-store.md): capas em buckets e chaves no cadastro dos livros.
-- [Transações e consistência](wiki/acid-base-cap-pacelc.md): ACID, bloqueio otimista, BASE, CAP e PACELC.
+- [Transações e consistência](wiki/acid-base-cap-pacelc.md): fundamentos de ACID, BASE, CAP e PACELC.
 
 ## Organização da LLM Wiki
 

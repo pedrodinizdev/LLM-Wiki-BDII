@@ -1,6 +1,6 @@
 ---
 title: Transações e consistência em sistemas distribuídos
-description: ACID, bloqueio otimista e escolhas entre consistência, disponibilidade e latência em sistemas distribuídos.
+description: Fundamentos de ACID, BASE, CAP e PACELC e introdução ao controle de concorrência.
 type: aula
 sources:
   - resource: ../raw/acid-base-cap-pacelc.pdf
@@ -9,52 +9,48 @@ sources:
 
 # Transações e consistência em sistemas distribuídos
 
-## ACID e BASE
+Transações agrupam operações sobre dados e definem as garantias de sua execução. Em sistemas distribuídos, a comunicação entre nós acrescenta questões sobre replicação, falhas de rede e tempo de resposta. ACID, BASE, CAP e PACELC permitem estudar essas garantias e as escolhas envolvidas.
 
-ACID descreve garantias de uma transação. A **atomicidade** mantém juntas as operações que devem ser confirmadas ou desfeitas. A **consistência** exige que a transação preserve as regras de integridade. O **isolamento** controla a interferência entre transações concorrentes. A **durabilidade** preserva os efeitos de uma transação confirmada diante das falhas cobertas pelo banco.
+## ACID
 
-BASE reúne disponibilidade básica, estado flexível e consistência eventual. Em um sistema replicado, duas leituras podem observar valores diferentes enquanto uma atualização se propaga. Na ausência de novas escritas, as réplicas tendem a convergir.
+ACID reúne quatro propriedades de uma transação:
 
-## Bloqueio otimista
+| Propriedade | Significado |
+|---|---|
+| Atomicidade | As operações da transação são confirmadas ou desfeitas como uma unidade. |
+| Consistência | A transação preserva as regras de integridade definidas para os dados. |
+| Isolamento | O nível de isolamento determina quais interferências entre transações concorrentes são permitidas. |
+| Durabilidade | Os efeitos de uma transação confirmada são preservados diante das falhas cobertas pelo banco. |
 
-O bloqueio otimista detecta conflitos no momento da atualização. A operação lê uma versão do registro e só grava se essa versão continuar sendo a atual. Se outra transação já alterou o registro, a condição deixa de ser satisfeita e a aplicação trata o conflito em vez de sobrescrever silenciosamente a alteração anterior.
+## Controle de concorrência
 
-Em um exemplo didático do domínio de leitura, duas sessões consultam o mesmo progresso na versão 7. A primeira confirma uma atualização e produz a versão 8. A segunda precisa considerar esse novo estado antes de confirmar sua própria edição. O material de aula compara esse mecanismo com bloqueio pessimista nas páginas 30–36.
+Transações concorrentes podem consultar e alterar os mesmos dados. O controle de concorrência organiza essa interação para preservar as garantias exigidas pela operação.
 
-Em um modelo com coluna `versao`, a atualização condicional pode ser expressa assim:
+O **bloqueio pessimista** coordena o acesso por meio de bloqueios. O **bloqueio otimista** verifica se o dado mudou desde sua leitura, frequentemente por meio de uma versão. Quando detecta uma alteração concorrente, a aplicação trata o conflito antes de confirmar uma edição baseada no estado anterior.
 
-```sql
--- Exemplo didático de versionamento para uma leitura.
-UPDATE leitura
-SET pagina_atual = :nova_pagina,
-    versao = versao + 1
-WHERE id_usuario = :usuario_id
-  AND id_livro = :livro_id
-  AND versao = :versao_lida;
-```
+## BASE e consistência eventual
 
-Uma linha atualizada indica que a versão esperada coincidiu. Nenhuma linha atualizada exige distinguir um conflito de versão de um registro inexistente. O controle de versão trata concorrência entre edições; a [invalidação do cache](cache-aside.md) cuida das cópias usadas nas consultas.
+BASE reúne disponibilidade básica, estado flexível e consistência eventual. Enquanto uma atualização se propaga, as réplicas podem apresentar valores diferentes. Na ausência de novas escritas e com a propagação das alterações, elas convergem.
 
-## CAP e PACELC
+Consistência eventual descreve essa convergência; ela não estabelece, por si só, um prazo fixo para que todas as réplicas apresentem o mesmo estado.
 
-Durante uma partição de rede, dois nós podem continuar funcionando sem conseguir trocar mensagens. Pelo teorema CAP, um sistema distribuído não consegue garantir simultaneamente uma visão linearizável dos dados e uma resposta a toda requisição feita a um nó operacional nessa condição. A consistência em CAP diz respeito ao que os clientes observam entre nós, enquanto a consistência em ACID trata das regras de integridade de uma transação.
+## CAP
 
-PACELC amplia essa análise. Durante a partição (**P**), considera-se a escolha entre disponibilidade (**A**) e consistência (**C**). Em operação normal (**E**, de *else*), considera-se o custo de coordenar réplicas para oferecer consistência (**C**) diante da latência (**L**) dessa coordenação.
+Uma partição de rede ocorre quando grupos de nós deixam de se comunicar. Nessa condição, o teorema CAP estabelece que um sistema distribuído não pode garantir simultaneamente consistência linearizável e disponibilidade para toda requisição feita a um nó operacional.
 
-## Relação com escalabilidade
+A consistência de CAP trata da visão dos dados observada pelos clientes. A consistência de ACID trata da preservação das regras de integridade de uma transação. Embora compartilhem o nome, essas propriedades descrevem garantias diferentes.
 
-Uma réplica de leitura pode responder com um valor anterior enquanto recebe as alterações feitas no primário. Exigir que a leitura observe a última escrita pode exigir coordenação adicional e aumentar a latência. Esse é um caso da escolha descrita pelo PACELC.
+## PACELC
 
-## Disponibilidade e baixa latência
+PACELC amplia a análise das escolhas em sistemas replicados:
 
-O laboratório de 4 de novembro associa bloqueio otimista a uma estratégia de disponibilidade e baixa latência para um endpoint. No domínio do BearShelf, o [cache de leituras](cache-aside.md) permite discutir como atender consultas repetidas com menos acessos ao PostgreSQL. Réplicas, filas e coordenação entre nós ampliam essa análise na [pesquisa de escalabilidade](escalabilidade.md).
+- Durante uma partição (**P**), considera-se a relação entre disponibilidade (**A**) e consistência (**C**).
+- Em operação normal (**E**, de *else*), considera-se a relação entre latência (**L**) e consistência (**C**).
 
-Uma resposta rápida a partir de uma cópia exige definir sua atualização e expiração. A disponibilidade de um endpoint também depende de suas dependências e de como ele responde a falhas; a classificação de CAP exige considerar o comportamento durante partições de rede.
+Coordenar réplicas para garantir uma visão consistente pode aumentar o tempo de resposta. A análise dessas escolhas depende da configuração do sistema e das garantias exigidas por cada operação.
 
 ## Referências
 
-[ACID, BASE, CAP e PACELC — material de aula](../raw/acid-base-cap-pacelc.pdf): páginas 10–45 sobre ACID, 52–76 sobre CAP, 77–94 sobre BASE e modelos de consistência, e 95–100 sobre PACELC. A numeração corresponde às páginas do PDF, incluindo as etapas de animação.
-
-[Enunciado de ACID, CAP](../raw/atividades-classroom.txt) · [Escalabilidade de bancos de dados](escalabilidade.md)
+[ACID, BASE, CAP e PACELC — material de aula](../raw/acid-base-cap-pacelc.pdf): páginas 10–45 sobre ACID e concorrência, 52–76 sobre CAP, 77–94 sobre BASE e modelos de consistência, e 95–100 sobre PACELC. A numeração corresponde às páginas do PDF, incluindo as etapas de animação.
 
 [Índice](../index.md)

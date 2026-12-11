@@ -24,7 +24,7 @@ O armazenamento de objetos organiza arquivos em um bucket. Cada objeto recebe um
 
 ## Como a aula fundamenta a escolha
 
-O material de Hugo Feitosa de Figueirêdo, *Object store: onde os sistemas guardam seus arquivos*, compara três destinos para uma imagem (p. 5–9). Armazenar os bytes no PostgreSQL permite que arquivo e cadastro participem da mesma transação, mas aumenta o volume dos backups. Uma pasta local é simples para uma instância da API, porém outra instância pode não enxergar a imagem. Um bucket compartilhado permite que ambas localizem a capa pela mesma chave. No BearShelf, isso também significa que um upload bem-sucedido e a gravação da chave são duas operações distintas. As páginas 28–29 tratam dessa separação entre sistemas e apresentam estratégias como estados de processamento, filas de exclusão e reconciliação. A relação entre essas operações e o conceito de atomicidade é discutida em [transações e consistência](acid-base-cap-pacelc.md).
+O material de Hugo Feitosa de Figueirêdo, *Object store: onde os sistemas guardam seus arquivos*, compara três destinos para uma imagem (p. 5–9). Armazenar os bytes no PostgreSQL permite que arquivo e cadastro participem da mesma transação, mas aumenta o volume dos backups. Uma pasta local é simples para uma instância da API, porém outra instância pode não enxergar a imagem. Um bucket compartilhado permite que ambas localizem a capa pela mesma chave. No BearShelf, isso também significa que um upload bem-sucedido e a gravação da chave são duas operações distintas. As páginas 28–29 tratam dessa separação entre sistemas e apresentam estratégias como estados de processamento, filas de exclusão e reconciliação.
 
 [Como essa escolha se relaciona à escalabilidade](escalabilidade.md)
 

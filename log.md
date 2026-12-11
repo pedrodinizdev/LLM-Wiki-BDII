@@ -8,6 +8,7 @@
 - Integração dos scripts de ativação de RLS e das sete políticas de usuário e biblioteca.
 - Ingestão dos enunciados das nove atividades consultadas no Classroom.
 - Incorporação do registro da modelagem do banco bearShelf no MongoDB Atlas, com documentos de livros e objetos de biblioteca e leituras.
-- Inclusão de bloqueio otimista e das relações entre concorrência, cache e latência.
+- Organização dos fundamentos de transações e sistemas distribuídos.
 - Criação da visão geral do BearShelf e ampliação dos links entre os temas.
 - Organização dos metadados e fontes conforme o Open Knowledge Format 0.3 e dos fluxos de manutenção da LLM Wiki.
+- Refinamento da introdução conceitual e dos percursos de leitura entre os temas.

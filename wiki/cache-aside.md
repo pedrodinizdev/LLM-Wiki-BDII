@@ -30,7 +30,7 @@ A configuração de exemplo define um prazo de 60 segundos para a entrada no Red
 
 `leituraUnica` usa a combinação de usuário e livro; `leiturasPorUsuario` usa o identificador do usuário. As anotações `@Cacheable`, `@CachePut` e `@CacheEvict` coordenam a consulta, a atualização e a invalidação dessas entradas no Spring.
 
-Reaproveitar uma resposta em memória contribui para a baixa latência do endpoint. O TTL e a invalidação determinam por quanto tempo uma cópia pode ser reutilizada. Essa análise se relaciona às escolhas de [consistência](acid-base-cap-pacelc.md) e às estratégias de [escalabilidade](escalabilidade.md).
+Reaproveitar uma resposta em memória contribui para a baixa latência do endpoint. O TTL e a invalidação determinam por quanto tempo uma cópia pode ser reutilizada. Esse ciclo de vida integra as estratégias de [escalabilidade](escalabilidade.md).
 
 ## Referências
 

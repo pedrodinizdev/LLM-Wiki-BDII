@@ -12,4 +12,4 @@ description: Conceitos estudados em BDII e aplicações no BearShelf.
 - [Escalabilidade de bancos de dados](wiki/escalabilidade.md) - Como escolher entre índices, cache, réplicas, particionamento e sharding conforme o gargalo.
 - [Cache-aside com Redis e Spring](wiki/cache-aside.md) - Como as consultas individuais e por usuário reaproveitam o progresso de leitura e quando o cache é atualizado.
 - [Object Store no projeto](wiki/object-store.md) - Como a API envia a capa ao bucket e grava a chave no cadastro do livro.
-- [Transações e consistência em sistemas distribuídos](wiki/acid-base-cap-pacelc.md) - ACID, bloqueio otimista e escolhas entre consistência, disponibilidade e latência em sistemas distribuídos.
+- [Transações e consistência em sistemas distribuídos](wiki/acid-base-cap-pacelc.md) - Fundamentos de ACID, BASE, CAP e PACELC e introdução ao controle de concorrência.
