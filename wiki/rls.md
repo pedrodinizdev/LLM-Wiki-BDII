@@ -16,7 +16,7 @@ Uma tabela pode reunir dados de várias pessoas. Row Level Security (RLS) permit
 
 O laboratório de 12 de agosto relaciona as políticas de acesso às regras de negócio do projeto. No BearShelf, o [script de ativação](../raw/implementacao/ativar-rls.sql) habilita RLS em `usuario`, `autor`, `categoria`, `livro`, `livro_autor`, `livro_categoria`, `biblioteca` e `leitura`. O [script de políticas](../raw/implementacao/rls.sql) define as sete regras de `usuario` e `biblioteca` descritas nesta página. A ativação e as políticas compõem etapas complementares do controle de acesso.
 
-O projeto identifica cada leitor por `usuario.id_usuario`. O Supabase Auth identifica quem entrou por um UUID. Para ligar as duas identidades, a equipe acrescentou `usuario.auth_id`, uma chave estrangeira que referencia `auth.users(id)`. Uma atualização inicial vincula os cadastros existentes às contas do Supabase Auth pelo e-mail. O vínculo permite comparar o cadastro do leitor com o UUID da sessão, retornado por `auth.uid()`.
+O projeto identifica cada leitor por `usuario.id_usuario`. O Supabase Auth identifica quem entrou por um UUID. A coluna `usuario.auth_id`, uma chave estrangeira que referencia `auth.users(id)`, relaciona essas duas identidades. Uma atualização inicial vincula os cadastros existentes às contas do Supabase Auth pelo e-mail. O vínculo permite comparar o cadastro do leitor com o UUID da sessão, retornado por `auth.uid()`.
 
 | Tabela e operação | Política | Regra |
 |---|---|---|

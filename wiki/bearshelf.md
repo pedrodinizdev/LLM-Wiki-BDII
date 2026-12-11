@@ -1,6 +1,6 @@
 ---
 title: BearShelf e os laboratórios de Banco de Dados II
-description: Relações entre o domínio de biblioteca digital e as decisões de modelagem, acesso, cache, armazenamento e consistência.
+description: Domínio da biblioteca digital e aplicações de modelagem, controle de acesso, cache e armazenamento.
 type: projeto
 sources:
   - resource: ../raw/atividades-classroom.txt
@@ -21,7 +21,6 @@ O BearShelf organiza um catálogo de livros e a biblioteca pessoal de cada leito
 | Vincular o acesso à biblioteca ao usuário autenticado | Políticas por linha e identidade da sessão | [Row Level Security](rls.md) |
 | Consultar repetidamente o progresso de leitura | Cache por usuário e livro, TTL e invalidação | [Cache-aside](cache-aside.md) |
 | Guardar e localizar as imagens das capas | Bucket, chave do objeto e metadados no banco | [Object Store](object-store.md) |
-| Sustentar o crescimento de consultas e dados | Diagnóstico, índices, cache, réplicas e distribuição | [Escalabilidade](escalabilidade.md) |
 
 ## Um livro, diferentes responsabilidades
 
@@ -33,6 +32,8 @@ A consulta de progresso pode ser atendida pelo cache enquanto a entrada estiver 
 
 ## Percursos de leitura
 
-Para estudar a organização dos dados, siga [MongoDB](mongodb.md) e [RLS](rls.md). Para estudar o caminho de uma requisição, siga [cache-aside](cache-aside.md) e [Object Store](object-store.md). Para comparar estratégias de crescimento, siga [escalabilidade](escalabilidade.md). A introdução a [transações e consistência](acid-base-cap-pacelc.md) apresenta os fundamentos de ACID, BASE, CAP e PACELC.
+Para estudar a organização dos dados, siga [MongoDB](mongodb.md) e [RLS](rls.md). Para estudar o caminho de uma requisição, siga [cache-aside](cache-aside.md) e [Object Store](object-store.md).
+
+Como estudos conceituais da disciplina, a [pesquisa sobre escalabilidade](escalabilidade.md) apresenta estratégias gerais de crescimento de sistemas, e a introdução a [transações e consistência](acid-base-cap-pacelc.md) reúne os fundamentos de ACID, BASE, CAP e PACELC.
 
 [Fontes do acervo](../docs/origens.md) · [Índice](../index.md)

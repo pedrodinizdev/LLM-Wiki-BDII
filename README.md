@@ -1,6 +1,6 @@
 # LLM Wiki — Banco de Dados II
 
-Base de conhecimento dos laboratórios de Banco de Dados II do curso de Análise e Desenvolvimento de Sistemas do IFPB Campus Esperança. A wiki conecta os conceitos da disciplina às decisões de dados do [BearShelf](https://github.com/pedrodinizdev/BearShelf-Project).
+Base de conhecimento dos laboratórios de Banco de Dados II do curso de Análise e Desenvolvimento de Sistemas do IFPB Campus Esperança. O acervo reúne os conceitos estudados na disciplina e as aplicações documentadas no [BearShelf](https://github.com/pedrodinizdev/BearShelf-Project).
 
 **[Explorar o índice](index.md)** · **[Conhecer o BearShelf](wiki/bearshelf.md)**
 
@@ -29,5 +29,3 @@ A organização segue a [ideia de LLM Wiki de Andrej Karpathy](https://gist.gith
 ## Consulta e atualização
 
 Comece pelo índice ou pela visão geral do BearShelf. Cada página relaciona conceitos, exemplos e fontes. Para adicionar conhecimento, preserve o material em `raw/`, siga as instruções de `AGENTS.md`, atualize as páginas relacionadas e registre a incorporação no histórico.
-
-Os materiais de aula são do professor Hugo Feitosa de Figueirêdo. A pesquisa de escalabilidade foi preparada por Pedro Emanuel, Lauro Gabriel e Ebert Criswel. Os serviços Java preservam referências do projeto BearShelf para consulta dos fluxos de cache e armazenamento de capas.

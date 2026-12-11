@@ -13,7 +13,7 @@ A [modelagem do BearShelf no MongoDB](../raw/modelagem-bearshelf-mongodb.txt) re
 | [MongoDB](../raw/mongodb.pdf) | Hugo Feitosa de Figueirêdo; 24 páginas. Estrutura de documentos e critérios de incorporação e referência. |
 | [Object Store](../raw/objectstore.pdf) | Hugo Feitosa de Figueirêdo; 32 páginas. Modelos de armazenamento, buckets, chaves e relação com o banco. |
 | [ACID, BASE, CAP e PACELC](../raw/acid-base-cap-pacelc.pdf) | Hugo Feitosa de Figueirêdo; 131 páginas, incluindo etapas de animação. Transações, concorrência, replicação e consistência. |
-| [Escalabilidade](../raw/escalabilidade.pptx) | Pedro Emanuel, Lauro Gabriel e Ebert Criswel; 12 slides. Diagnóstico, otimização e estratégias de distribuição. |
+| [Escalabilidade](../raw/escalabilidade.pptx) | Pedro Emanuel; 12 slides. Pesquisa sobre diagnóstico, otimização e estratégias de distribuição de bancos de dados. |
 
 ## Código do BearShelf
 

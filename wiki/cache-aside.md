@@ -24,13 +24,13 @@ O laboratório de 23 de setembro aborda cache-aside. Pense em um leitor que paro
 
 A configuração de exemplo define um prazo de 60 segundos para a entrada no Redis. Depois da expiração, a próxima consulta busca o progresso no PostgreSQL e volta a preencher o cache.
 
-**Enunciado de 23 de setembro:** aplicar cache-aside a um caso de uso de um endpoint do projeto. A equipe escolheu a consulta de progresso de leitura. O progresso pode ser consultado várias vezes entre duas atualizações. Reaproveitar a resposta reduz as consultas repetidas ao PostgreSQL. O slide 5 da [pesquisa de escalabilidade](escalabilidade.md) apresenta esse fluxo.
+O laboratório de 23 de setembro propõe aplicar cache-aside a um caso de uso de um endpoint. No serviço de leitura, o cache atende às consultas de progresso, que podem se repetir entre duas atualizações. Reaproveitar a resposta reduz as consultas repetidas ao PostgreSQL.
 
 ## Chaves e ciclo de vida
 
 `leituraUnica` usa a combinação de usuário e livro; `leiturasPorUsuario` usa o identificador do usuário. As anotações `@Cacheable`, `@CachePut` e `@CacheEvict` coordenam a consulta, a atualização e a invalidação dessas entradas no Spring.
 
-Reaproveitar uma resposta em memória contribui para a baixa latência do endpoint. O TTL e a invalidação determinam por quanto tempo uma cópia pode ser reutilizada. Esse ciclo de vida integra as estratégias de [escalabilidade](escalabilidade.md).
+Reaproveitar uma resposta em memória contribui para a baixa latência do endpoint. O TTL e a invalidação determinam por quanto tempo uma cópia pode ser reutilizada. Esse ciclo de vida relaciona a reutilização das respostas à atualização dos dados persistentes.
 
 ## Referências
 

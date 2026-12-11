@@ -1,6 +1,6 @@
 ---
 title: Escalabilidade de bancos de dados
-description: Como escolher entre índices, cache, réplicas, particionamento e sharding conforme o gargalo.
+description: Estratégias de otimização e distribuição de bancos de dados estudadas na pesquisa Escalando BD.
 type: pesquisa
 sources:
   - resource: ../raw/escalabilidade.pptx
@@ -9,7 +9,9 @@ sources:
 
 # Escalabilidade de bancos de dados
 
-Em 9 de setembro, o professor pediu uma pesquisa sobre o conteúdo da aula *Escalando BD* e uma apresentação. Pedro Emanuel, Lauro Gabriel e Ebert Criswel prepararam *Escalabilidade de Bancos de Dados*. Antes de escolher uma estratégia, é preciso identificar o gargalo: uma consulta lenta, muitas leituras repetidas e falta de capacidade de escrita têm causas diferentes.
+Escalabilidade é a capacidade de um sistema acompanhar o crescimento da carga, do volume de dados ou do número de usuários mantendo o desempenho esperado. A atividade *Pesquisa Escalando BD*, de 9 de setembro, reúne um estudo dessas estratégias e uma apresentação sobre o tema.
+
+A análise começa pelo gargalo: uma consulta lenta, muitas leituras repetidas e falta de capacidade de escrita têm causas diferentes.
 
 | Situação investigada | Estratégia estudada | Custo ou limite |
 |---|---|---|
@@ -22,10 +24,8 @@ Em 9 de setembro, o professor pediu uma pesquisa sobre o conteúdo da aula *Esca
 
 Aumentar memória ou CPU de uma máquina é escala vertical. Distribuir a carga entre máquinas é escala horizontal. A apresentação também discute filas para processar tarefas que podem terminar depois da resposta e armazenamento especializado para cada tipo de dado.
 
-**No BearShelf.** O Redis nas leituras e o [Object Store para capas](object-store.md) são exemplos concretos. Réplicas, filas e sharding aparecem como estratégias pesquisadas.
-
 ## Referências
 
-[Apresentação da equipe](../raw/escalabilidade.pptx), slides 2–4 sobre diagnóstico e otimização, 5–8 sobre cache, réplicas e distribuição, 9–11 sobre filas e armazenamento, e 12 para as referências.
+[Apresentação da pesquisa](../raw/escalabilidade.pptx), slides 2–4 sobre diagnóstico e otimização, 5–8 sobre cache, réplicas e distribuição, 9–11 sobre filas e armazenamento, e 12 para as referências.
 
 [Índice](../index.md)
