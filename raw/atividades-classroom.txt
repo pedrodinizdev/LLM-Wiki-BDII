@@ -1,0 +1,34 @@
+BANCO DE DADOS II — REGISTRO DOS ENUNCIADOS DO CLASSROOM
+Consulta: 2026-12-11
+Disciplina: Banco de Dados II, ADS, IFPB Campus Esperança
+Professor: Hugo Feitosa de Figueirêdo
+Registro textual dos objetivos consultados nas atividades da turma.
+
+2026-08-12 — Projeto de Banco de Dados 2
+Definir projeto e equipe. O requisito inicial é um banco de dados relacional criado.
+
+2026-08-12 — Row Level Security
+Criar o banco no Supabase, ativar RLS e definir políticas de acordo com as regras de negócio. Entregar SQL de ativação e políticas e conceder ao professor acesso de desenvolvedor.
+
+2026-08-26 — Modelagem NoSQL Orientada a Documentos - MongoDB
+Criar um banco no MongoDB e adaptar o modelo conceitual de BD1 à modelagem orientada a documentos, seguindo boas práticas.
+
+2026-09-09 — Pesquisa Escalando BD
+Pesquisar o conteúdo tratado na aula de escalabilidade e entregar uma apresentação sobre o tema.
+
+2026-09-23 — Cache Aside com Redis e Spring boot
+Adicionar cache-aside a um caso de uso de um endpoint do projeto.
+
+2026-10-26 — Object Store no projeto
+Adicionar armazenamento de objetos e utilizar o protocolo S3 para comunicação. Serviço sugerido: armazenamento do Supabase.
+
+2026-11-04 — ACID, CAP
+Adotar bloqueio otimista em uma operação do projeto. Adotar uma estratégia de disponibilidade e baixa latência em um endpoint.
+
+2026-12-02 — Criar um LLM Wiki dos laboratórios
+Criar uma LLM Wiki conforme a ideia de Karpathy e o Open Knowledge Format, reunindo o conhecimento dos laboratórios da disciplina.
+
+2026-12-10 — Relatório dos laboratórios de BD2
+Reunir os links dos artefatos, o papel de cada integrante em cada laboratório e a descrição do trabalho com análise das decisões em relação aos requisitos. Entrega indicada: 2026-12-15.
+
+Material de apoio: MongoDB (26 de agosto), Escalando BD (9 de setembro), Object Store (26 de outubro) e ACID, BASE, CAP e PACELC (10 de novembro).

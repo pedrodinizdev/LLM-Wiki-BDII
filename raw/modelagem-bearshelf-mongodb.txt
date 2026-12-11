@@ -1,0 +1,32 @@
+BEARSHELF — REGISTRO DA MODELAGEM NO MONGODB ATLAS
+Data da consulta: 2026-12-11
+Origem: interface Data Explorer do MongoDB Atlas, consultada em modo de leitura.
+Cluster: Academico
+Banco do projeto: bearShelf
+Coleções presentes: Autor, Livros e Usuario
+
+Livros
+- _id: ObjectId
+- titulo: texto
+- anoPublicacao: número
+- descricao: texto
+- totalPaginas: número
+- categoria: texto
+- autor: texto
+- nacionalidadeAutor: texto
+Os documentos consultados incluem fichas como O hobbit, Harry Potter e As cronicas de narnia. Os campos de autoria estão incorporados à ficha do livro.
+
+Usuario
+- _id: ObjectId
+- nome: texto
+- email: texto
+- dataCadastro: data BSON, exibida como ISODate
+- leituras: objeto com entradas nomeadas livroUm, livroDois e livroTres
+- biblioteca: objeto com entradas nomeadas livroPrimeiro até livroSexto
+Cada entrada de leituras e biblioteca contém titulo (texto) e livroId (ObjectId).
+As referências de O hobbit, Harry Potter e As cronicas de narnia coincidem com os identificadores das respectivas fichas de Livros.
+
+Autor
+Coleção presente na organização do banco. Os documentos de Livros consultados representam autoria pelos campos autor e nacionalidadeAutor.
+
+Este registro descreve nomes, tipos e relações observados. Os exemplos de JSON da wiki são representações didáticas dessa estrutura com identificadores ilustrativos.

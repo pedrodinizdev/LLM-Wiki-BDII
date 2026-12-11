@@ -1,0 +1,19 @@
+BANCO DE DADOS II — ATIVIDADES DA DISCIPLINA
+
+12 de agosto — Row Level Security
+Criar o banco no Supabase, ativar RLS e definir políticas coerentes com as regras de negócio. Entregar o SQL de ativação e de criação das políticas e conceder ao professor acesso de desenvolvedor.
+
+26 de agosto — Modelagem NoSQL Orientada a Documentos – MongoDB
+Criar um banco no MongoDB e adaptar o modelo conceitual de BD1 para documentos, seguindo boas práticas de modelagem.
+
+9 de setembro — Escalando BD
+Pesquisar o conteúdo da aula e preparar uma apresentação sobre estratégias de escalabilidade.
+
+23 de setembro — Cache-aside com Redis e Spring Boot
+Aplicar cache-aside a um caso de uso de um endpoint do projeto.
+
+26 de outubro — Object Store no projeto
+Adicionar armazenamento de objetos e utilizar a interface S3 para comunicação. Serviço sugerido: Supabase Storage.
+
+10 de novembro — ACID, BASE, CAP e PACELC
+Aula sobre garantias transacionais e consistência em sistemas distribuídos. Atividade associada: ACID, CAP.

@@ -1,0 +1,7 @@
+* text=auto
+*.md text eol=lf
+*.sql text eol=lf
+# Preserva os bytes dos documentos e códigos originais.
+raw/** -text
+*.pdf binary
+*.pptx binary
