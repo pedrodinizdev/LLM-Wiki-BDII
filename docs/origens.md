@@ -29,6 +29,21 @@ Os serviços abaixo preservam os fluxos de implementação do [BearShelf-Project
 | [ativar-rls.sql](../raw/implementacao/ativar-rls.sql) | Consulta compartilhada `ativar_RLS_todas_tabelas`, no SQL Editor do projeto BearShelf no Supabase; oito instruções de ativação de RLS. Registro consultado em 11 de dezembro de 2026. |
 
 
+## Transações e concorrência no BearShelf
+
+A revisão [dd677c06fcf3dc1d2c3f28de6971e71767915572](https://github.com/pedrodinizdev/BearShelf-Project/commit/dd677c06fcf3dc1d2c3f28de6971e71767915572), da branch `dev`, reúne os serviços transacionais, a entidade de leitura versionada e o tratamento HTTP dos conflitos. As fontes dessa revisão estão preservadas em `raw/implementacao/acid-dd677c0/`.
+
+| Arquivo preservado | Origem na revisão |
+|---|---|
+| [Leitura.java](../raw/implementacao/acid-dd677c0/Leitura.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/entity/Leitura.java) |
+| [TratadorDeErros.java](../raw/implementacao/acid-dd677c0/TratadorDeErros.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/config/TratadorDeErros.java) |
+| [LeituraService.java](../raw/implementacao/acid-dd677c0/LeituraService.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/service/LeituraService.java) |
+| [AutorService.java](../raw/implementacao/acid-dd677c0/AutorService.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/service/AutorService.java) |
+| [CategoriaService.java](../raw/implementacao/acid-dd677c0/CategoriaService.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/service/CategoriaService.java) |
+| [LivroService.java](../raw/implementacao/acid-dd677c0/LivroService.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/service/LivroService.java) |
+| [LeituraController.java](../raw/implementacao/acid-dd677c0/LeituraController.java) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/src/main/java/com/BearShelf/projeto/controller/LeituraController.java) |
+| [schema.sql](../raw/implementacao/acid-dd677c0/schema.sql) | [Fonte no BearShelf](https://github.com/pedrodinizdev/BearShelf-Project/blob/dd677c06fcf3dc1d2c3f28de6971e71767915572/database/schema.sql) |
+
 ## Referências de organização
 
 A [proposta LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), de Andrej Karpathy, orienta a relação entre fontes, sínteses e manutenção. O [Open Knowledge Format 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define as convenções de Markdown, frontmatter e navegação utilizadas nas páginas.

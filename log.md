@@ -1,5 +1,11 @@
 # Histórico da wiki
 
+## 2026-12-14
+
+- Incorporação da revisão dd677c0 do BearShelf como fonte de transações e controle de concorrência.
+- Síntese da atualização de progresso com @Version, saveAndFlush e resposta HTTP 409.
+- Integração das páginas de transações, cache e visão geral do projeto, com atualização do índice e das referências.
+
 ## 2026-12-11
 
 - Organização dos enunciados e dos materiais dos laboratórios de Banco de Dados II.

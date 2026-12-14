@@ -1,11 +1,12 @@
 ---
 title: BearShelf e os laboratórios de Banco de Dados II
-description: Domínio da biblioteca digital e aplicações de modelagem, controle de acesso, cache e armazenamento.
+description: Domínio da biblioteca digital e aplicações de modelagem, controle de acesso, transações, cache e armazenamento.
 type: projeto
 sources:
   - resource: ../raw/atividades-classroom.txt
   - resource: ../raw/modelagem-bearshelf-mongodb.txt
-  - resource: ../raw/implementacao/LeituraService.java
+  - resource: ../raw/implementacao/acid-dd677c0/LeituraService.java
+  - resource: ../raw/implementacao/acid-dd677c0/Leitura.java
   - resource: ../raw/implementacao/CapaService.java
 ---
 
@@ -21,6 +22,7 @@ O BearShelf organiza um catálogo de livros e a biblioteca pessoal de cada leito
 | Vincular o acesso à biblioteca ao usuário autenticado | Políticas por linha e identidade da sessão | [Row Level Security](rls.md) |
 | Consultar repetidamente o progresso de leitura | Cache por usuário e livro, TTL e invalidação | [Cache-aside](cache-aside.md) |
 | Guardar e localizar as imagens das capas | Bucket, chave do objeto e metadados no banco | [Object Store](object-store.md) |
+| Coordenar atualizações do progresso de leitura | Transações, versionamento e resposta a conflitos concorrentes | [ACID e bloqueio otimista](acid-base-cap-pacelc.md) |
 
 ## Um livro, diferentes responsabilidades
 
@@ -28,12 +30,12 @@ O catálogo descreve o livro; a biblioteca expressa o vínculo pessoal com ele. 
 
 ## Consulta e atualização
 
-A consulta de progresso pode ser atendida pelo cache enquanto a entrada estiver válida. Uma atualização grava o progresso persistente e ajusta os caches correspondentes. Esse fluxo conecta o estudo de desempenho às garantias de consistência: reduzir consultas repetidas exige definir o ciclo de vida das cópias.
+A consulta de progresso pode ser atendida pelo cache enquanto a entrada estiver válida. Uma atualização grava o progresso persistente e ajusta os caches correspondentes. O versionamento de `Leitura` verifica conflitos entre transações que atualizam o mesmo progresso. Quando esse conflito ocorre, a API retorna HTTP 409. A página de [transações e consistência](acid-base-cap-pacelc.md) descreve a relação entre `@Transactional`, `@Version` e a gravação do progresso. O ciclo de vida das cópias é tratado na página de [cache-aside](cache-aside.md).
 
 ## Percursos de leitura
 
 Para estudar a organização dos dados, siga [MongoDB](mongodb.md) e [RLS](rls.md). Para estudar o caminho de uma requisição, siga [cache-aside](cache-aside.md) e [Object Store](object-store.md).
 
-Como estudos conceituais da disciplina, a [pesquisa sobre escalabilidade](escalabilidade.md) apresenta estratégias gerais de crescimento de sistemas, e a introdução a [transações e consistência](acid-base-cap-pacelc.md) reúne os fundamentos de ACID, BASE, CAP e PACELC.
+A [pesquisa sobre escalabilidade](escalabilidade.md) apresenta estratégias gerais de crescimento de sistemas. Os fundamentos de BASE, CAP e PACELC complementam o estudo de [transações e consistência](acid-base-cap-pacelc.md).
 
 [Fontes do acervo](../docs/origens.md) · [Índice](../index.md)

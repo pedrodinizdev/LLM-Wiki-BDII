@@ -3,7 +3,7 @@ title: Cache-aside com Redis e Spring
 description: Como as consultas individuais e por usuário reaproveitam o progresso de leitura e quando o cache é atualizado.
 type: laboratorio
 sources:
-  - resource: ../raw/implementacao/LeituraService.java
+  - resource: ../raw/implementacao/acid-dd677c0/LeituraService.java
   - resource: ../raw/implementacao/cache-expiracao.properties
   - resource: ../raw/atividades-classroom.txt
 ---
@@ -32,9 +32,13 @@ O laboratório de 23 de setembro propõe aplicar cache-aside a um caso de uso de
 
 Reaproveitar uma resposta em memória contribui para a baixa latência do endpoint. O TTL e a invalidação determinam por quanto tempo uma cópia pode ser reutilizada. Esse ciclo de vida relaciona a reutilização das respostas à atualização dos dados persistentes.
 
+## Relação com o controle de concorrência
+
+Na atualização do progresso, `atualizarProgresso` executa `saveAndFlush` dentro de `@Transactional`. O campo `@Version` da entidade `Leitura` participa da verificação de conflitos de escrita, e o tratamento da API responde com HTTP 409 quando ocorre um conflito de versão. O [bloqueio otimista](acid-base-cap-pacelc.md#bloqueio-otimista-do-progresso-de-leitura) coordena a gravação no banco; as anotações de cache controlam as cópias de consulta.
+
 ## Referências
 
-[Serviço de leitura](../raw/implementacao/LeituraService.java), revisão 46d0e27 do BearShelf. [Configuração de expiração](../raw/implementacao/cache-expiracao.properties).
+[Serviço de leitura](../raw/implementacao/acid-dd677c0/LeituraService.java), revisão `dd677c0` do BearShelf. [Configuração de expiração](../raw/implementacao/cache-expiracao.properties).
 
 [Enunciado do laboratório da disciplina](../raw/atividades-classroom.txt)
 
